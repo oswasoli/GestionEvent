@@ -1,0 +1,214 @@
+<div class="container py-5">
+  <div class="card shadow-lg border-0 rounded-lg">
+    <!-- En-tête avec icône -->
+    <div class="card-header bg-gradient-primary text-white py-4">
+      <div class="d-flex align-items-center justify-content-between">
+        <h2 class="mb-0">
+          <i class="bi bi-calendar-plus me-2"></i>
+          {{ evenement.id ? 'Modifier' : 'Ajouter' }} un événement
+        </h2>
+        <button class="btn btn-light btn-sm" routerLink="/admin-dashboard/events" title="Retour">
+          <i class="bi bi-arrow-left"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Corps du formulaire -->
+    <div class="card-body p-5">
+      <form (ngSubmit)="onSubmit()" #eventForm="ngForm" class="needs-validation" novalidate>
+        <div class="row g-4">
+          <!-- Colonne gauche -->
+          <div class="col-lg-6">
+            <!-- Titre -->
+            <div class="form-floating mb-4">
+              <input
+                type="text"
+                id="titre"
+                class="form-control form-control-lg"
+                [(ngModel)]="evenement.titre"
+                name="titre"
+                placeholder=" "
+                required
+              />
+              <label for="titre">Titre de l'événement</label>
+              <div class="invalid-feedback">Veuillez saisir un titre</div>
+            </div>
+
+            <!-- Lieu -->
+            <div class="form-floating mb-4">
+              <input
+                type="text"
+                id="lieu"
+                class="form-control form-control-lg"
+                [(ngModel)]="evenement.lieu"
+                name="lieu"
+                placeholder=" "
+                required
+              />
+              <label for="lieu">Lieu</label>
+              <div class="invalid-feedback">Veuillez préciser le lieu</div>
+            </div>
+
+            <!-- Date et Participants -->
+            <div class="row g-3 mb-4">
+              <div class="col-md-6">
+                <div class="form-floating">
+                  <input
+                    type="date"
+                    id="date"
+                    class="form-control form-control-lg"
+                    [(ngModel)]="evenement.date"
+                    name="date"
+                    placeholder=" "
+                    required
+                  />
+                  <label for="date">Date</label>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-floating">
+                  <input
+                    type="number"
+                    id="nombreParticipantsMax"
+                    class="form-control form-control-lg"
+                    [(ngModel)]="evenement.nombreParticipantsMax"
+                    name="nombreParticipantsMax"
+                    placeholder=" "
+                    min="1"
+                  />
+                  <label for="nombreParticipantsMax">Participants max</label>
+                </div>
+              </div>
+            </div>
+<!-- Prix -->
+<div class="form-floating mb-4">
+  <input
+    type="number"
+    id="prix"
+    class="form-control form-control-lg"
+    [(ngModel)]="evenement.prix"
+    name="prix"
+    placeholder=" "
+    min="0"
+    step="0.01"
+    required
+  />
+  <label for="prix">Prix de participation (TND)</label>
+  <div class="invalid-feedback">Veuillez indiquer un prix (0 si gratuit)</div>
+</div>
+
+            <!-- Image -->
+            <div class="mb-4">
+              <label for="image" class="form-label fw-bold text-primary mb-3">
+                <i class="bi bi-image me-2"></i>Image de l'événement
+              </label>
+              <div class="d-flex align-items-center">
+                
+                <div class="flex-grow-1">
+                  <input
+                    type="file"
+                    id="image"
+                    class="form-control"
+                    (change)="onImageSelected($event)"
+                    accept="image/*"
+                  />
+                  <small class="text-muted">Formats acceptés: JPG, PNG (max 2MB)</small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Colonne droite -->
+          <div class="col-lg-6">
+            <!-- Catégorie -->
+            <div class="mb-4">
+              <label for="categorie" class="form-label fw-bold text-primary">
+                <i class="bi bi-tag me-2"></i>Catégorie
+              </label>
+              <select
+                id="categorie"
+                class="form-select form-select-lg"
+                [(ngModel)]="selectedCategorieId"
+                name="categorie"
+                required
+              >
+                <option value="" disabled selected>Sélectionnez une catégorie</option>
+                <option *ngFor="let categorie of categories" [value]="categorie.id">
+                  {{ categorie.nom }}
+                </option>
+              </select>
+            </div>
+
+            <!-- Description -->
+            <div class="mb-4">
+              <label for="description" class="form-label fw-bold text-primary">
+                <i class="bi bi-text-paragraph me-2"></i>Description
+              </label>
+              <textarea
+                id="description"
+                class="form-control"
+                [(ngModel)]="evenement.description"
+                name="description"
+                rows="4"
+                placeholder="Décrivez votre événement..."
+              ></textarea>
+            </div>
+
+            <!-- Besoins en personnel -->
+            <div class="mb-4">
+              <label class="form-label fw-bold text-primary d-block">
+                <i class="bi bi-people me-2"></i>Besoins en personnel
+              </label>
+              
+              <div class="border rounded-3 p-3 bg-light">
+                <div *ngFor="let besoin of evenement.besoins; let i = index" class="row g-2 mb-3 align-items-center">
+                  <div class="col-md-6">
+                    <input
+                      type="text"
+                      class="form-control"
+                      placeholder="Rôle (ex: Serveur)"
+                      [(ngModel)]="besoin.rolePersonnelle"
+                      name="rolePersonnelle{{ i }}"
+                      required
+                    />
+                  </div>
+                  <div class="col-md-4">
+                    <input
+                      type="number"
+                      class="form-control"
+                      placeholder="Nombre"
+                      [(ngModel)]="besoin.nombre"
+                      name="nombre{{ i }}"
+                      min="1"
+                      required
+                    />
+                  </div>
+                  <div class="col-md-2">
+                    <button type="button" class="btn btn-outline-danger w-100" (click)="supprimerBesoin(i)">
+                      <i class="bi bi-trash"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <button type="button" class="btn btn-outline-primary mt-2" (click)="ajouterBesoin()">
+                  <i class="bi bi-plus-circle"></i> Ajouter un besoin
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Boutons de soumission -->
+        <div class="d-flex justify-content-between mt-5 pt-3 border-top">
+          <button type="button" class="btn btn-outline-secondary" routerLink="/admin-dashboard/events/listEvent">
+            <i class="bi bi-x-circle me-2"></i>Annuler
+          </button>
+          <button type="submit" class="btn btn-primary px-4" [disabled]="!eventForm.form.valid" >
+            <i class="bi bi-check-circle me-2"></i> 
+            {{ evenement.id ? 'Mettre à jour' : 'Enregistrer' }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

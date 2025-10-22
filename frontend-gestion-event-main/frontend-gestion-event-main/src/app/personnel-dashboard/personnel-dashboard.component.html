@@ -1,0 +1,179 @@
+<div class="d-flex">
+  <!-- Sidebar -->
+  <div class="sidebar d-flex flex-column justify-content-between">
+    <div>
+      <div class="text-center mb-4">
+        <!-- Affichage de l'image du personnel -->
+        <ng-container *ngIf="personnel.imageUrl; else defaultImage">
+          <img [src]="personnel.imageUrl" alt="Image de {{ personnel.nom }}" class="img-fluid rounded-circle mb-3"
+            style="width: 100px; height: 100px;">
+        </ng-container>
+
+        <ng-template #defaultImage>
+          <img src="https://i.pinimg.com/736x/a3/f4/bc/a3f4bc0dc7d1b030b782c62d7a4781cf.jpg"
+            alt="Image par défaut de {{ personnel.nom }}" class="img-fluid rounded-circle mb-3"
+            style="width: 100px; height: 100px;">
+        </ng-template>
+
+        <h5 class="text-dark">{{ personnel.nom }} {{ personnel.prenom }}</h5>
+        <hr class="bg-light">
+      </div>
+      <ul class="nav flex-column">
+        <li class="nav-item">
+          <a class="nav-link" [class.active]="currentView === 'profile'"  (click)="showProfile()" >
+            <i class="bi bi-person"></i> Gérer le Profil
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" [class.active]="currentView === 'disponibilite'" (click)="showDisponibilite()">
+            <i class="bi bi-calendar-check"></i> Ma Disponibilité
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" [class.active]="currentView === 'affectations'" (click)="showAffectations()">
+            <i class="bi bi-clipboard-data"></i> Mes Affectations
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Bouton de déconnexion -->
+    <div class="p-3">
+      <button class="btn btn-soft-pink w-100 " (click)="logout()">
+        <i class="bi bi-box-arrow-right"></i> Déconnexion
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="content p-4">
+    
+    <div *ngIf="currentView === 'disponibilite'" class="container my-4">
+      <h3 class="mb-4 text-center text-primary ">
+        <i class="bi bi-calendar-check-fill  me-2"></i>Disponibilités & Compétences
+      </h3>
+
+      <app-disponibilite-competence-form 
+  [personnel]="personnel"
+  (disponibiliteChange)="onDisponibiliteChange()"
+  (competenceChange)="onCompetenceChange()">
+</app-disponibilite-competence-form>
+
+<div *ngIf="newPersonnel.disponibilites.length > 0" class="mb-4">
+  <h5 class="text-success">Disponibilités existantes :</h5>
+  <div>
+    <span *ngFor="let dispo of newPersonnel.disponibilites" class="badge bg-secondary me-2 mb-2">
+      {{ dispo | date:'mediumDate' }}
+    </span>
+  </div>
+</div>
+
+<div *ngIf="newPersonnel.competences.length > 0" class="mb-4">
+  <h5 class="text-success">Compétences existantes :</h5>
+  <div>
+    <span *ngFor="let comp of newPersonnel.competences" class="badge bg-info text-dark me-2 mb-2">
+      {{ comp }}
+    </span>
+  </div>
+</div>
+
+
+    </div>
+
+    <div *ngIf="currentView === 'profile'" class="container my-4">
+      <h3 class="mb-4 text-center text-primary">
+        <i class="bi bi-person-lines-fill me-2"></i>Édition du Profil
+      </h3>
+    
+      <div class="card shadow rounded-4 p-4 border-0">
+        <form (ngSubmit)="updateProfile()" enctype="multipart/form-data">
+          <div class="row g-4">
+            <div class="col-md-6">
+              <label class="form-label fw-bold">Nom</label>
+              <input type="text" class="form-control custom-input" [(ngModel)]="personnel.nom" name="nom" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-bold">Prénom</label>
+              <input type="text" class="form-control custom-input" [(ngModel)]="personnel.prenom" name="prenom" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-bold">Email</label>
+              <input type="email" class="form-control custom-input" [(ngModel)]="personnel.email" name="email" required>
+            </div>
+          
+            <div class="col-12">
+              <label class="form-label fw-bold">Image de profil</label>
+              <div class="d-flex flex-column flex-md-row gap-3 align-items-start align-items-md-center">
+                <input type="file" accept="image/*" class="form-control custom-input" (change)="onImageSelected($event)">
+                <img *ngIf="previewImage" [src]="previewImage" alt="Aperçu" class="rounded-circle" style="width: 80px; height: 80px;">
+              </div>
+            </div>
+          </div>
+    
+          <div class="text-center mt-4">
+            <button type="submit" class="btn btn-primary btn-lg rounded-pill px-4">
+              <i class="bi bi-save me-2"></i>Enregistrer les modifications
+            </button>
+          </div>
+        </form>
+      </div>
+    
+      <!-- 🎯 Section Modification du mot de passe -->
+      <div class="card shadow rounded-4 p-4 border-0 mt-5">
+        <h5 class="text-primary mb-3"><i class="bi bi-lock-fill me-2"></i>Modifier le mot de passe</h5>
+        <form (ngSubmit)="changePassword()">
+          <div class="row g-4">
+            <div class="col-md-6">
+              <label class="form-label fw-bold">Ancien mot de passe</label>
+              <input type="password" class="form-control custom-input" [(ngModel)]="oldPassword" name="oldPassword" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-bold">Nouveau mot de passe</label>
+              <input type="password" class="form-control custom-input" [(ngModel)]="newPassword" name="newPassword" required>
+            </div>
+          </div>
+          <div class="text-center mt-4">
+            <button type="submit" class="btn btn-outline-primary rounded-pill px-4">
+              <i class="bi bi-shield-lock me-2"></i>Changer le mot de passe
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+    
+
+    
+
+    <!-- Section des affectations -->
+    <div *ngIf="currentView === 'affectations'" class="container my-4">
+      <h3 class="mb-4 text-primary text-center">
+        <i class="bi bi-calendar-check-fill me-2"></i>Mes Affectations
+      </h3>
+
+      <div class="row row-cols-1 row-cols-md-2 g-4">
+        <div class="col" *ngFor="let affectation of affectations">
+          <div class="card border-0 shadow-lg rounded-4 h-100">
+            <div class="card-body bg-light rounded-4 p-4">
+              <h5 class="card-title text-dark mb-2">
+                <i class="bi bi-bookmark-star-fill text-warning me-2"></i>
+                {{ affectation.evenement.titre }}
+              </h5>
+              <p class="card-text text-secondary mb-3">
+                {{ affectation.evenement.description }}
+              </p>
+              <p class="mb-2">
+                <span class="badge bg-info text-dark">
+                  <i class="bi bi-person-badge me-1"></i> Rôle : {{ affectation.role }}
+                </span>
+              </p>
+              <p class="text-muted mb-0">
+                <i class="bi bi-calendar-event me-1"></i>
+                {{ affectation.evenement.date | date:'fullDate' }}
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

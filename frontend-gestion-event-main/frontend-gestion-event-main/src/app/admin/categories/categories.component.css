@@ -1,0 +1,64 @@
+.card-deck {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  
+  .card {
+    width: 100%;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease-in-out;
+  }
+  
+  .card:hover {
+    transform: translateY(-5px);
+  }
+  
+  .btn {
+    transition: background-color 0.3s ease;
+  }
+  
+  .btn-primary:hover {
+    background-color: #0056b3; /* Bleu foncé */
+  }
+  
+  .btn-success:hover {
+    background-color: #218838; /* Vert foncé */
+  }
+  
+  .btn-warning:hover {
+    background-color: #e0a800; /* Jaune foncé */
+  }
+  
+  .btn-danger:hover {
+    background-color: #c82333; /* Rouge foncé */
+  }
+  
+  .btn-secondary:hover {
+    background-color: #5a6268; /* Gris foncé */
+  }
+  
+  /* Formulaire d'ajout de catégorie */
+  .card-body form .form-group label {
+    font-weight: bold;
+  }
+  
+  .card-body form .form-group input {
+    border-radius: 8px;
+  }
+  
+  /* Textes d'en-tête */
+  h2 {
+    font-family: 'Arial', sans-serif;
+    color: #333;
+    font-weight: bold;
+    margin-bottom: 15px;
+  }
+  
+  h4, h5 {
+    color: #333;
+    font-weight: 600;
+  }
+  

@@ -1,0 +1,35 @@
+<div class="dashboard d-flex">
+    <!-- Sidebar -->
+    <div class="sidebar p-3 shadow">
+      <div class="admin-profile text-center mb-4">
+        <img src="https://i.pinimg.com/736x/5e/d6/39/5ed63905c998c5c3cd29f2ab3890ee2e.jpg" alt="Admin Avatar" class="admin-avatar mb-2">
+        <h4 class="mb-0">{{ adminName }}</h4>
+        <small class="text-white fst-italic" style="font-size: 0.9rem;">{{ adminEmail }}</small>
+
+      </div>
+    <!-- Sidebar -->
+      <ul class="nav flex-column mt-4">
+        <li class="nav-item mb-3" *ngFor="let link of links">
+          <a class="nav-link" [routerLink]="link.route">
+            <i [class]="link.icon"></i> {{ link.title }}
+          </a>
+        </li>
+      </ul>
+      <div class="mt-auto text-center">
+        <button class="btn btn-outline-light btn-sm" (click)="logout()">Déconnexion</button>
+      </div>
+    </div>
+  
+    <!-- Main Content -->
+    <div class="main-content flex-grow-1 p-4">
+     
+
+
+      
+  
+      <!-- Ici tu mettras ton contenu dynamique -->
+      <router-outlet></router-outlet>
+    </div>
+  </div>
+  
+  

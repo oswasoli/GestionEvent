@@ -1,0 +1,136 @@
+<app-navbar></app-navbar>
+<div class="container py-5 mt-5" *ngIf="evenement">
+  <div class="row g-4">
+    <div class="col-lg-6">
+      <img [src]="evenement.imageUrl || 'https://via.placeholder.com/600x400'" 
+           class="img-fluid rounded-4 shadow-lg" 
+           alt="Image de l'événement"
+           style="object-fit: cover; height: 100%; max-height: 400px;">
+    </div>
+
+    <div class="col-lg-6">
+      <h2 class="fw-bold text-primary">{{ evenement.titre }}</h2>
+      <p class="lead">{{ evenement.description }}</p>
+      
+      <div class="card border-0 shadow-sm rounded-3 mb-4">
+        <div class="card-body">
+          <ul class="list-unstyled">
+            <li class="mb-3">
+              <i class="bi bi-calendar-event me-2 text-primary"></i>
+              <strong>Date :</strong> {{ evenement.date | date:'fullDate' }}
+            </li>
+            <li class="mb-3">
+              <i class="bi bi-geo-alt me-2 text-primary"></i>
+              <strong>Lieu :</strong> {{ evenement.lieu }}
+            </li>
+            <li class="mb-3" *ngIf="evenement.prix">
+              <i class="bi bi-tag me-2 text-primary"></i>
+              <strong>Prix :</strong> {{ evenement.prix }} TND
+            </li>
+            <li *ngIf="evenement.categorie">
+              <i class="bi bi-bookmark me-2 text-primary"></i>
+              <strong>Catégorie :</strong> {{ evenement.categorie.nom }}
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bouton pour ouvrir le modal -->
+      <button class="btn btn-primary btn-lg w-100 py-3 shadow" 
+              (click)="openModal()"
+              style="background: linear-gradient(135deg, #3a7bd5, #00d2ff); border: none;">
+        <i class="bi bi-pencil-square me-2"></i> S'inscrire à cet événement
+      </button>
+    </div>
+  </div>
+
+  <!-- Modal pour l'inscription - Version améliorée -->
+  <div class="modal fade" id="registrationModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+        <div class="modal-header bg-primary text-white">
+          <h3 class="modal-title fw-bold">
+            <i class="bi bi-ticket-perforated me-2"></i> 
+            Inscription à {{ evenement.titre }}
+          </h3>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        
+        <div class="modal-body p-4">
+          <form (ngSubmit)="submitForm()" #participantForm="ngForm">
+            <div class="mb-4">
+              <label class="form-label fw-bold">Vos informations</label>
+              <div class="input-group mb-3">
+                <span class="input-group-text bg-light">
+                  <i class="bi bi-person text-primary"></i>
+                </span>
+                <input type="text" class="form-control py-2" 
+                       placeholder="Nom" 
+                       [(ngModel)]="participant.nom" 
+                       name="nom" 
+                       required>
+              </div>
+              
+              <div class="input-group mb-3">
+                <span class="input-group-text bg-light">
+                  <i class="bi bi-person-plus text-primary"></i>
+                </span>
+                <input type="text" class="form-control py-2" 
+                       placeholder="Prénom" 
+                       [(ngModel)]="participant.prenom" 
+                       name="prenom" 
+                       required>
+              </div>
+              
+              <div class="input-group mb-3">
+                <span class="input-group-text bg-light">
+                  <i class="bi bi-envelope text-primary"></i>
+                </span>
+                <input type="email" class="form-control py-2" 
+                       placeholder="Email" 
+                       [(ngModel)]="participant.email" 
+                       name="email" 
+                       required>
+              </div>
+              
+              <div class="input-group mb-3">
+                <span class="input-group-text bg-light">
+                  <i class="bi bi-telephone text-primary"></i>
+                </span>
+                <input type="tel" class="form-control py-2" 
+                       placeholder="Téléphone" 
+                       [(ngModel)]="participant.telephone" 
+                       name="telephone" 
+                       required>
+              </div>
+            </div>
+            
+            <div class="d-grid gap-2">
+              <button type="submit" 
+                      class="btn btn-primary btn-lg py-3 fw-bold"
+                      [disabled]="!participantForm.form.valid"
+                      style="background: linear-gradient(135deg, #3a7bd5, #00d2ff); border: none;">
+                <i class="bi bi-check-circle me-2"></i>
+                Confirmer l'inscription
+              </button>
+              
+              <button type="button" 
+                      class="btn btn-outline-secondary" 
+                      data-bs-dismiss="modal">
+                Annuler
+              </button>
+            </div>
+          </form>
+        </div>
+        
+        <div class="modal-footer bg-light">
+          <small class="text-muted">
+            <i class="bi bi-info-circle me-1"></i>
+            Places restantes: {{ evenement.placesRestantes }}
+          </small>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<app-footer></app-footer>

@@ -1,0 +1,169 @@
+/* Sidebar */
+.sidebar {
+  width: 280px;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #74c0fc 0%, #1c3d6c 100%);
+  color: white;
+  padding: 30px 20px;
+  position: sticky;
+  top: 0;
+  border-right: 2px solid #e3e7ef;
+}
+
+/* Boutons dans Sidebar */
+.sidebar .nav-link {
+  color: #fff;
+  font-size: 1.1rem;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  transition: 0.3s ease;
+}
+
+.sidebar .nav-link:hover, 
+.sidebar .nav-link.active {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  border-radius: 15px;
+}
+
+
+
+/* Content */
+.content {
+  flex-grow: 1;
+  background: #fff;
+  min-height: 100vh;
+  padding: 30px;
+  border-left: 2px solid #e3e7ef;
+}
+
+/* Formulaire et input design */
+/* Formulaire et input design */
+.custom-input {
+  border-radius: 30px;
+  border: 1px solid #ddd;
+  padding: 10px 20px;
+  font-size: 1rem;
+}
+
+.custom-input:focus {
+  border-color: #6c5ce7; /* Purple focus border */
+  box-shadow: 0 0 5px rgba(108, 92, 231, 0.5); /* Purple focus shadow */
+}
+
+/* Boutons */
+.custom-btn {
+  border-radius: 30px;
+  padding: 10px 20px;
+  font-size: 1rem;
+  font-weight: 500;
+  transition: background-color 0.3s ease;
+}
+
+/* Bouton Ajouter */
+.btn-add {
+  background-color: #6c5ce7; /* Purple background */
+  color: white;
+  border: none;
+}
+
+.btn-add:hover {
+  background-color: #5e4cd8; /* Darker purple on hover */
+}
+
+/* Bouton Enregistrer */
+.btn-save {
+  background-color: #a29bfe; /* Soft purple background */
+  color: #2d3436;
+  border: none;
+}
+
+.btn-save:hover {
+  background-color: #6c5ce7; /* Purple on hover */
+}
+
+/* Bouton Modifier */
+.btn-edit {
+  background-color: #9b59b6; /* Purple background */
+  color: white;
+  border: none;
+}
+
+.btn-edit:hover {
+  background-color: #8e44ad; /* Darker purple on hover */
+}
+
+/* Badges de disponibilités et compétences */
+.badge {
+  border-radius: 20px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 5px 15px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.badge-dispo {
+  background-color: #8e44ad; /* Purple badge */
+  color: white;
+}
+
+.badge-competence {
+  background-color: #6c5ce7; /* Soft purple badge */
+  color: white;
+}
+
+/* Messages d'erreur */
+.text-danger {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #e74c3c;
+}
+
+/* Espacement des éléments */
+.mt-2 {
+  margin-top: 10px;
+}
+
+.mt-3 {
+  margin-top: 20px;
+}
+
+.mb-2 {
+  margin-bottom: 10px;
+}
+
+.mb-4 {
+  margin-bottom: 30px;
+}
+
+.d-flex {
+  display: flex;
+}
+
+.gap-2 {
+  gap: 10px;
+}
+
+.gap-3 {
+  gap: 20px;
+}
+
+
+.custom-input {
+  border-radius: 1rem;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);
+  transition: all 0.3s ease-in-out;
+}
+
+.custom-input:focus {
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+
+.card {
+  background: linear-gradient(to right, #f8f9fa, #e9ecef);
+}

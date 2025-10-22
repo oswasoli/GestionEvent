@@ -1,0 +1,38 @@
+/* Style de base */
+.card {
+    transition: all 0.3s ease;
+  }
+  
+  .card:hover {
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+  }
+  
+  /* Style pour les icônes */
+  .bi {
+    font-size: 1.1em;
+    vertical-align: middle;
+  }
+  
+  /* Style pour l'image */
+  .card-img-top {
+    object-position: center;
+  }
+  
+  /* Style pour les listes */
+  .list-group-item {
+    padding: 0.75rem 1.25rem;
+    border-color: rgba(0,0,0,0.05);
+  }
+  
+  /* Responsive */
+  @media (max-width: 768px) {
+    .card-img-top {
+      height: 250px;
+    }
+    
+    .position-absolute div {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.5rem !important;
+    }
+  }

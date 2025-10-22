@@ -1,0 +1,113 @@
+<div class="container py-4">
+  <div class="card shadow">
+      <div class="card-header bg-primary text-white">
+          <div class="d-flex justify-content-between align-items-center">
+              <h3>
+                  <i class="bi bi-person-plus"></i>
+                  Affectation pour : {{ evenement?.titre || 'Chargement...' }}
+              </h3>
+              <button routerLink="/admin-dashboard/events" class="btn btn-light">
+                  <i class="bi bi-arrow-left"></i> Retour
+              </button>
+          </div>
+      </div>
+
+      <div class="card-body">
+          <!-- Chargement -->
+          <div *ngIf="isLoading" class="text-center py-5">
+              <div class="spinner-border text-primary" role="status">
+                  <span class="visually-hidden">Chargement...</span>
+              </div>
+          </div>
+
+          <!-- Détails de l'événement -->
+          <div *ngIf="evenement && !isLoading">
+              <div class="row mb-4">
+                  <div class="col-md-6">
+                      <h4><i class="bi bi-info-circle"></i> Détails de l'événement</h4>
+                      <ul class="list-group">
+                          <li class="list-group-item">
+                              <strong>Date :</strong> {{ evenement.date | date:'fullDate' }}
+                          </li>
+                          <li class="list-group-item">
+                              <strong>Lieu :</strong> {{ evenement.lieu }}
+                          </li>
+                      </ul>
+                  </div>
+                  
+                  <div class="col-md-6">
+                      <h4><i class="bi bi-people-fill"></i> Besoins en personnel</h4>
+                      <div class="progress mb-3">
+                          <div class="progress-bar bg-success" 
+                               [style.width]="(getTotalAffectes() / getTotalBesoin()) * 100 + '%'">
+                              {{ getTotalAffectes() }}/{{ getTotalBesoin() }}
+                          </div>
+                      </div>
+                      
+                      <div class="mb-3">
+                          <label class="form-label">Rôle en cours :</label>
+                          <div *ngIf="selectedRole" class="alert alert-info">
+                              <strong>{{ selectedRole }}</strong> 
+                              ({{ getCurrentBesoin()?.affectes || 0 }}/{{ getCurrentBesoin()?.nombre || 0 }})
+                          </div>
+                          <div *ngIf="!selectedRole" class="alert alert-success">
+                              Tous les rôles ont été pourvus !
+                          </div>
+                      </div>
+                  </div>
+              </div>
+
+              <!-- Sélection du personnel -->
+              <div class="border-top pt-3 mb-4">
+                  <h4><i class="bi bi-person-check"></i> Affecter du personnel</h4>
+                  
+                  <div *ngIf="selectedRole">
+                      <div *ngIf="personnelsDisponibles.length > 0" class="mb-3">
+                          <label class="form-label">Personnel disponible :</label>
+                          <select [(ngModel)]="selectedPersonnel" class="form-select" name="personnel">
+                            <option [ngValue]="null" disabled selected>Sélectionnez un personnel</option>
+                            <option *ngFor="let personnel of personnelsDisponibles" [ngValue]="personnel">
+                                {{ personnel.nom }} {{ personnel.prenom }}
+                            </option>
+                          </select>
+                      </div>
+
+                      <div *ngIf="personnelsDisponibles.length === 0" class="alert alert-warning">
+                          Aucun personnel disponible pour ce rôle à cette date.
+                      </div>
+
+                      <button (click)="affecterPersonnel()" 
+                              class="btn btn-success"
+                              [disabled]="!selectedPersonnel || isLoading">
+                          <i class="bi bi-check-circle"></i> Confirmer l'affectation
+                      </button>
+                  </div>
+              </div>
+
+              <!-- Affectations existantes -->
+              <div class="border-top pt-3">
+                  <h4><i class="bi bi-list-check"></i> Affectations enregistrées</h4>
+                  
+                  <div *ngIf="affectationsExistantes.length === 0" class="alert alert-info">
+                      Aucune affectation enregistrée pour cet événement.
+                  </div>
+
+                  <div *ngFor="let affectation of affectationsExistantes" class="card mb-2">
+                      <div class="card-body d-flex justify-content-between align-items-center">
+                          <div>
+                              <h5>{{ affectation.personnel.nom }} {{ affectation.personnel.prenom }}</h5>
+                              <p class="mb-0">Rôle : {{ affectation.role }}</p>
+                          </div>
+                          <button (click)="supprimerAffectation(affectation.id)" 
+                                  class="btn btn-outline-danger btn-sm">
+                              <i class="bi bi-trash"></i> Supprimer
+                          </button>
+                      </div>
+                  </div>
+              </div>
+             
+              
+          </div>
+      </div>
+  </div>
+</div>

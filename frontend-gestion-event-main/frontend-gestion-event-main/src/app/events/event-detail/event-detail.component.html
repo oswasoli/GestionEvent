@@ -1,0 +1,61 @@
+<div class="container py-5" *ngIf="evenement">
+  <div class="row g-4">
+    <!-- Image -->
+    <div class="col-lg-6">
+      <img [src]="evenement.imageUrl || 'https://via.placeholder.com/600x400'" 
+           class="img-fluid rounded shadow" 
+           alt="Image de l'événement">
+    </div>
+
+    <!-- Détails principaux -->
+    <div class="col-lg-6">
+      <h2>{{ evenement.titre }}</h2>
+      <p class="text-muted">{{ evenement.description }}</p>
+      <ul class="list-group list-group-flush">
+        <li class="list-group-item"><strong>Date :</strong> {{ evenement.date | date }}</li>
+        <li class="list-group-item"><strong>Lieu :</strong> {{ evenement.lieu }}</li>
+        <li class="list-group-item"><strong>Participants max :</strong> {{ evenement.nombreParticipantsMax }}</li>
+        <li class="list-group-item" *ngIf="evenement.prix"><strong>Prix :</strong> {{ evenement.prix }} TND</li>
+        <li class="list-group-item" *ngIf="evenement.categorie"><strong>Catégorie :</strong> {{ evenement.categorie.nom }}</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Besoins en personnel -->
+  <div class="mt-5">
+    <h4><i class="bi bi-person-badge"></i> Besoins en personnel</h4>
+    <div class="row">
+      <div class="col-md-6 mb-3" *ngFor="let besoin of evenement.besoins">
+        <div class="card shadow-sm h-100">
+          <div class="card-body">
+            <h5 class="card-title">{{ besoin.rolePersonnelle }}</h5>
+            <p class="card-text">
+              Quantité : <strong>{{ besoin.nombre }}</strong><br>
+              <span *ngIf="besoin.rolePersonnelle">Compétences : {{ besoin.rolePersonnelle }}</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+  <!-- Affectations -->
+  <div class="mt-5">
+    <h4><i class="bi bi-people-fill"></i> Affectations réalisées</h4>
+    <div *ngIf="evenement.affectations?.length > 0; else noAffectation">
+      <ul class="list-group">
+        <li class="list-group-item" *ngFor="let aff of evenement.affectations">
+          <strong>{{ aff.personnel.nom }}</strong> affecté comme <strong>{{ aff.role }}</strong>
+        </li>
+      </ul>
+    </div>
+    <ng-template #noAffectation>
+      <p class="text-muted fst-italic">Aucune affectation pour cet événement.</p>
+    </ng-template>
+  </div>
+</div>
+
+<div class="text-center py-5" *ngIf="isLoading">
+  <div class="spinner-border text-primary" role="status"></div>
+</div>

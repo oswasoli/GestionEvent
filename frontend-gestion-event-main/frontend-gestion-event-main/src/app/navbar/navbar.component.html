@@ -1,0 +1,43 @@
+<nav class="navbar navbar-expand-lg bg-white fixed-top py-3 shadow-sm custom-navbar">
+  <div class="container">
+    <a class="navbar-brand fw-bold text-dark d-flex align-items-center" href="#">
+      <img src="assets/images/logo2.png" alt="Logo" width="80" height="40" class="me-2">
+      <span class="fs-4">EventMaster</span>
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse justify-content-end" id="navbarContent">
+      <ul class="navbar-nav align-items-center gap-2">
+        <li class="nav-item">
+          <a class="nav-link custom-link" href="#">Accueil</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link custom-link" href="#about">À propos</a>
+        </li>
+
+        <!-- Dropdown pour Événements -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle custom-link" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Événements
+          </a>
+          <ul class="dropdown-menu border-0 shadow-sm rounded">
+            <li><a class="dropdown-item" href="#concerts">Concerts</a></li>
+            <li><a class="dropdown-item" href="#conferences">Conférences</a></li>
+            <li><a class="dropdown-item" href="#festivals">Festivals</a></li>
+            <li><a class="dropdown-item" href="#autres">Autres</a></li>
+          </ul>
+        </li>
+
+  
+        <li class="nav-item">
+          <a class="btn btn-outline-primary rounded-pill px-4" routerLink="/connexion">Connexion</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+

@@ -1,0 +1,62 @@
+<!-- Formulaire des disponibilités -->
+<form #personnelForm="ngForm" (ngSubmit)="submitDisponibilite(); submitted = true">
+    <div class="col-12 mb-4">
+      <label class="form-label fw-bold">Disponibilités</label>
+      <div class="d-flex gap-3">
+        <input type="date" class="form-control custom-input" #dateInput>
+        <button type="button" class="btn btn-add custom-btn"
+          (click)="addDisponibilite(dateInput.value); dateInput.value=''">
+          <i class="bi bi-plus-circle"></i> Ajouter
+        </button>
+      </div>
+  
+      <div class="mt-2">
+        <span *ngFor="let dispo of newPersonnel.disponibilites" class="badge badge-dispo me-2 mb-2">
+          {{ dispo | date:'mediumDate' }}
+          <i class="bi bi-x-circle ms-1" style="cursor:pointer;" (click)="removeDisponibilite(dispo)"></i>
+        </span>
+      </div>
+  
+      <div *ngIf="submitted && newPersonnel.disponibilites.length === 0" class="text-danger mt-1">
+        Les disponibilités sont obligatoires.
+      </div>
+  
+      <div class="d-flex gap-2 mt-3">
+        <button class="btn btn-save custom-btn" type="submit">
+          <i class="bi bi-save me-1"></i> Enregistrer
+        </button>
+      </div>
+    </div>
+  </form>
+  
+  <!-- Formulaire des compétences -->
+  <form (ngSubmit)="submitCompetences(); submittedComp = true">
+    <div class="col-12 mb-4">
+      <label class="form-label fw-bold">Compétences</label>
+      <div class="d-flex gap-3">
+        <input type="text" class="form-control custom-input" placeholder="Entrez une compétence" #competenceInput>
+        <button type="button" class="btn btn-add custom-btn"
+          (click)="addCompetence(competenceInput.value); competenceInput.value=''">
+          <i class="bi bi-plus-circle"></i> Ajouter
+        </button>
+      </div>
+  
+      <div class="mt-2">
+        <span *ngFor="let comp of newPersonnel.competences" class="badge badge-competence me-2 mb-2">
+          {{ comp }}
+          <i class="bi bi-x-circle ms-1" style="cursor:pointer;" (click)="removeCompetence(comp)"></i>
+        </span>
+      </div>
+  
+      <div *ngIf="submittedComp && newPersonnel.competences.length === 0" class="text-danger mt-1">
+        Les compétences sont obligatoires.
+      </div>
+  
+      <div class="d-flex gap-2 mt-3">
+        <button class="btn btn-save custom-btn" type="submit">
+          <i class="bi bi-save me-1"></i> Enregistrer
+        </button>
+      </div>
+    </div>
+  </form>
+  

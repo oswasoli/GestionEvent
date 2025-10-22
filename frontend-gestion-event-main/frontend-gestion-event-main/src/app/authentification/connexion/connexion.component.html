@@ -1,0 +1,99 @@
+<app-navbar></app-navbar>
+
+<body class="bg-light mt-5">
+  <div class="container d-flex align-items-center justify-content-center vh-100">
+    <div class="row login-container animate__animated animate__fadeInUp shadow-lg p-0"
+      style="max-width: 750px; width: 100%; border-radius: 25px; overflow: hidden; background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(8px); box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);">
+
+      <!-- Illustration améliorée -->
+      <div class="col-md-6 d-none d-md-flex flex-column justify-content-center align-items-center text-white p-4"
+        style="background: linear-gradient(135deg, #6a11cb, #2575fc); border-top-left-radius: 25px; border-bottom-left-radius: 25px;">
+
+        <div class="text-center">
+          <h2 class="fw-bold mb-3" style="font-size: 2rem;">
+            Bienvenue sur <br><span style="color: #ffd700;"></span>
+          </h2>
+          <p class="mb-3" style="font-size: 1rem;"></p>
+
+          <div style="background: rgba(255, 255, 255, 0.1); border-radius: 20px; padding: 15px;">
+            <img src="assets/images/logo2.png" class="img-fluid" style="max-height: 120px;">
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Formulaire -->
+      <div class="col-md-6 bg-white p-4" style="border-radius: 25px;">
+        <div class="text-center mb-4">
+          <h3 class="fw-bold text-primary">Se connecter</h3>
+          <p class="text-muted">Pas encore inscrit ?
+            <a routerLink="/register" class="text-decoration-none fw-semibold" style="color: #6a11cb;">Créez un compte</a>
+          </p>
+        </div>
+
+        <form #loginForm="ngForm" (ngSubmit)="onSubmit()" novalidate>
+          <!-- Champ Email -->
+          <div class="form-floating mb-3">
+            <input type="email" id="email" name="email" class="form-control input-custom" [(ngModel)]="email"
+              placeholder="Adresse email" #emailRef="ngModel" required email>
+            <label for="email">Adresse email</label>
+            <div class="text-danger mt-1" *ngIf="emailRef.invalid && emailRef.touched">
+              <small *ngIf="emailRef.errors?.['required']">L'email est requis.</small>
+              <small *ngIf="emailRef.errors?.['email']">L'email n'est pas valide.</small>
+            </div>
+          </div>
+
+          <!-- Champ Mot de passe -->
+          <div class="form-floating mb-3 position-relative">
+            <input [type]="showPassword ? 'text' : 'password'" id="motDePasse" name="motDePasse"
+              class="form-control input-custom" [(ngModel)]="motDePasse" placeholder="Mot de passe" required
+               #mdpRef="ngModel">
+            <label for="motDePasse">Mot de passe</label>
+            <i class="fas" [ngClass]="showPassword ? 'fa-eye-slash' : 'fa-eye'" (click)="togglePassword()"
+              style="position: absolute; top: 50%; right: 20px; transform: translateY(-50%); cursor: pointer; color: #6a11cb;"></i>
+            <div class="text-danger mt-1" *ngIf="mdpRef.invalid && mdpRef.touched">
+              <small *ngIf="mdpRef.errors?.['required']">Le mot de passe est requis.</small>
+            </div>
+          </div>
+
+          <div *ngIf="errorMessage" class="alert alert-danger" role="alert">
+            {{ errorMessage }}
+          </div>
+          
+
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <a href="#" class="text-decoration-none small" style="color: #2575fc;">Mot de passe oublié ?</a>
+          </div>
+
+
+          <button type="submit" class="btn w-100 py-2 rounded-pill text-white fw-bold"
+            style="background: linear-gradient(135deg, #6a11cb, #2575fc); border: none; transition: 0.3s;"
+            [disabled]="loginForm.invalid">
+            Se connecter
+          </button>
+
+          <div class="text-center my-3 text-muted">Ou connectez-vous avec</div>
+
+          <div class="d-flex justify-content-center gap-2">
+            <button type="button" class="btn btn-light rounded-circle p-2 shadow-sm">
+              <i class="fab fa-google text-danger"></i>
+            </button>
+            <button type="button" class="btn btn-light rounded-circle p-2 shadow-sm">
+              <i class="fab fa-facebook-f text-primary"></i>
+            </button>
+          </div>
+
+          <p class="text-muted small mt-3 text-center">
+            En continuant, vous acceptez nos
+            <a href="#" class="text-primary">Conditions d'utilisation</a> et notre
+            <a href="#" class="text-primary">Politique de confidentialité</a>.
+          </p>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</body>
+
+
+<app-footer></app-footer>

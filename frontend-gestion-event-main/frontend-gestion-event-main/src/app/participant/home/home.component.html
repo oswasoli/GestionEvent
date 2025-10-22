@@ -1,0 +1,109 @@
+<app-navbar></app-navbar>
+
+
+<header class="hero-container d-flex align-items-center justify-content-center text-center">
+  <img src="https://i.pinimg.com/736x/70/32/bf/7032bf1d9ecaeda848af7a1c9134a209.jpg" class="bg-img w-80" alt="fond">
+  <div class="overlay text-white">
+    <h1 class="display-3 fw-bold animate__animated animate__fadeInDown">Bienvenue sur EventMaster</h1>
+    <p class="lead animate__animated animate__fadeInUp"></p>
+    <a routerLink="/events" class="btn btn-lg btn-primary mt-3 animate__animated animate__zoomIn"></a>
+  </div>
+</header>
+
+
+<!-- Carrousel Bootstrap -->
+<div id="eventCarousel" class="carousel slide mt-5 position-relative" data-bs-ride="carousel">
+  <div class="carousel-inner text-center">
+    <div class="carousel-item active">
+      <img src="https://i.pinimg.com/736x/6c/12/2b/6c122b1ca9885aa05f1017eedacdcabb.jpg" class="carousel-img d-block mx-auto w-50" alt="concert">
+    </div>
+    <div class="carousel-item">
+      <img src="https://i.pinimg.com/736x/6a/66/95/6a6695b059f5e0fac81dc91b1ebd8295.jpg" class="carousel-img d-block mx-auto w-50" alt="conference">
+    </div>
+    <div class="carousel-item">
+      <img src="https://i.pinimg.com/736x/a8/16/4e/a8164e9c5275fcf161da3c9bc1259b3d.jpg" class="carousel-img d-block mx-auto w-50" alt="festival">
+    </div>
+  </div>
+
+  <!-- Bouton Précédent -->
+  <button class="carousel-control-prev custom-control" type="button" data-bs-target="#eventCarousel" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon"></span>
+  </button>
+
+  <!-- Bouton Suivant -->
+  <button class="carousel-control-next custom-control" type="button" data-bs-target="#eventCarousel" data-bs-slide="next">
+    <span class="carousel-control-next-icon"></span>
+  </button>
+</div>
+
+
+
+
+<!-- À propos -->
+<section class="container text-center py-5">
+  <h2>À propos de notre plateforme</h2>
+  <p class="lead">Gérez facilement vos inscriptions, vos événements et votre public en un seul endroit.</p>
+</section>
+
+<!-- Événements à venir -->
+<section class="bg-light py-5 position-relative overflow-hidden">
+  <div class="row row-cols-1 row-cols-md-3 g-4">
+    <div class="col" *ngFor="let event of evenements">
+      <div class="card h-100 shadow-lg border-0 rounded-4 event-card animate__animated animate__fadeInUp">
+        <div class="img-wrapper overflow-hidden rounded-top-4">
+          <img [src]="event.imageUrl || 'https://via.placeholder.com/400x250'" 
+               class="card-img-top event-img" 
+               alt="event">
+        </div>
+        <div class="card-body d-flex flex-column">
+          <span class="badge bg-primary w-fit mb-2">À venir</span>
+          <h5 class="card-title">{{ event.titre }}</h5>
+          <p class="card-text flex-grow-1">{{ event.description }}</p>
+          <a [routerLink]="['/eventDetailPart', event.id]" class="btn btn-gradient mt-3">Voir les détails</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+<!-- Témoignages -->
+<section class="py-5 position-relative text-white" style="background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%); overflow: hidden;">
+  <div class="container text-center position-relative z-1">
+    <h2 class="display-5 fw-bold mb-2 animate__animated animate__fadeInDown">Témoignages</h2>
+    <p class="lead mb-5 animate__animated animate__fadeIn animate__delay-1s">Ils nous font confiance</p>
+    
+    <div class="row justify-content-center g-4">
+      <div class="col-md-5">
+        <div class="card border-0 bg-white bg-opacity-10 text-white shadow-lg backdrop-blur rounded-4 p-4 animate__animated animate__zoomIn">
+          <div class="card-body">
+            <i class="bi bi-chat-quote-fill fs-1 text-warning-glow mb-3 d-block"></i>
+            <p class="fs-5 fst-italic">“Une plateforme incroyable pour gérer tous mes événements professionnels.”</p>
+            <h6 class="text-light mt-4">— Julien, Chef de projet événementiel</h6>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-5">
+        <div class="card border-0 bg-white bg-opacity-10 text-white shadow-lg backdrop-blur rounded-4 p-4 animate__animated animate__zoomIn animate__delay-1s">
+          <div class="card-body">
+            <i class="bi bi-stars fs-1 text-info-glow mb-3 d-block"></i>
+            <p class="fs-5 fst-italic">“EventMaster est super simple et efficace pour organiser un événement familial. Génial !”</p>
+            <h6 class="text-light mt-4">— Claire, Organisatrice d'événements privés</h6>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Effets visuels décoratifs -->
+  <div class="position-absolute top-0 start-0 w-100 h-100" style="background: radial-gradient(circle at 10% 20%, rgba(255,255,255,0.05), transparent 60%); pointer-events: none;"></div>
+</section>
+<app-footer></app-footer>
+
+
+
+
+
+

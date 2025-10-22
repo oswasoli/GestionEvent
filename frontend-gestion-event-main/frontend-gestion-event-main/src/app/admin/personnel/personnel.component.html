@@ -1,0 +1,260 @@
+<!-- personnel.component.html -->
+<div class="container mt-4">
+  <h3 class="text-center mb-4">Liste des Personnels</h3>
+  <!-- Bouton Ajouter Personnel -->
+  <div class="text-end mb-4">
+    <button class="btn btn-primary btn-sm" (click)="openAddPersonnelForm()">
+      <i class="bi bi-plus-circle"></i> Ajouter Personnel
+    </button>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-bordered table-striped">
+      <thead>
+        <tr>
+          <th>Image</th> <!-- Nouvelle colonne pour l'image -->
+          <th>Nom</th>
+          <th>Prénom</th>
+          <th>Email</th>
+          <th>Role</th>
+
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let personnel of personnels">
+          <td>
+            <img src="{{ personnel.imageUrl }}" alt="{{ personnel.nom }}" class="img-fluid rounded-circle center"
+              style="width: 50px; height: 50px; object-fit: cover;">
+
+
+          </td>
+          <td>{{ personnel.nom }}</td>
+          <td>{{ personnel.prenom }}</td>
+          <td>{{ personnel.email }}</td>
+          <td>{{ personnel.roleEvent }}</td>
+
+          <td>
+            <!-- Action Voir -->
+            <button class="btn btn-secondary btn-sm" (click)="openDetailsPersonnelForm(personnel)">
+              <i class="bi bi-eye"></i> <!-- Icône Voir -->
+            </button>
+            <!-- Action Modifier -->
+            <button class="btn btn-warning btn-sm" (click)="openEditPersonnelForm(personnel)">
+              <i class="bi bi-pencil"></i> <!-- Icône Modifier -->
+            </button>
+            <!-- Action Supprimer -->
+            <button class="btn btn-danger btn-sm" (click)="deletePersonnel(personnel)">
+              <i class="bi bi-trash"></i> <!-- Icône Supprimer -->
+            </button>
+
+
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+
+  <!-- Modal pour afficher les détails du personnel -->
+  <div *ngIf="isDetailsModalOpen" class="modal-overlay d-flex align-items-center justify-content-center"
+    (click)="closeModal()">
+    <div class="modal-content p-4 rounded-4 shadow-lg bg-white" (click)="$event.stopPropagation()"
+      style="width: 700px; animation: fadeIn 0.5s;">
+      <h4 class="text-center mb-4 text-primary">Détails du Personnel</h4>
+      <button class="btn-close" (click)="closeModal()"></button>
+
+      <div class="d-flex justify-content-center">
+        <img *ngIf="personnelSelectionne?.imageUrl" [src]="personnelSelectionne?.imageUrl"
+          alt="{{ personnelSelectionne?.nom }}" class="img-fluid rounded-circle"
+          style="width: 100px; height: 100px; object-fit: cover;">
+      </div>
+
+      <div class="mt-4">
+        <p><strong>Nom:</strong> {{ personnelSelectionne?.nom }}</p>
+        <p><strong>Prénom:</strong> {{ personnelSelectionne?.prenom }}</p>
+        <p><strong>Email:</strong> {{ personnelSelectionne?.email }}</p>
+        <p><strong>Rôle:</strong> {{ personnelSelectionne?.roleEvent }}</p>
+        <p><strong>Compétences:</strong>
+          <span *ngFor="let competence of personnelSelectionne?.competences" class="badge bg-success text-white me-1">{{
+            competence }}</span>
+        </p>
+        <p><strong>Disponibilités:</strong>
+          <span *ngFor="let dispo of personnelSelectionne?.disponibilites" class="badge bg-warning text-dark me-1">
+            {{ dispo | date:'mediumDate' }}
+          </span>
+        </p>
+      </div>
+    </div>
+  </div>
+
+
+
+  <div *ngIf="isModalOpen" class="modal-overlay d-flex align-items-center justify-content-center"
+    (click)="closeAddPersonnelForm()">
+    <div class="modal-content p-4 rounded-4 shadow-lg bg-white" (click)="$event.stopPropagation()"
+      style="width: 650px; animation: fadeIn 0.5s;">
+      <h4 class="text-center mb-4 text-primary">Ajouter un Personnel</h4>
+
+      <form (ngSubmit)="submitForm()" class="needs-validation" novalidate #personnelForm="ngForm"
+        enctype="multipart/form-data">
+
+        <!-- Image Upload -->
+        <div class="mb-4 text-center">
+          <label for="fileInput" class="form-label">Photo de Profil</label>
+          <input type="file" id="fileInput" class="form-control" (change)="onFileSelected($event)" accept="image/*" />
+          <div class="mt-2">
+            <img *ngIf="imagePreview" [src]="imagePreview" alt="Preview" class="img-thumbnail"
+              style="width: 100px; height: 100px;">
+          </div>
+        </div>
+
+        <!-- Champ caché pour role -->
+        <input type="hidden" [(ngModel)]="newPersonnel.role" name="role" [value]="'personnel'">
+
+        <div class="row g-3">
+          <!-- Nom -->
+          <div class="col-md-6">
+            <div class="form-floating">
+              <input type="text" id="nom" class="form-control" [(ngModel)]="newPersonnel.nom" name="nom" required
+                #nom="ngModel" placeholder="Nom">
+              <label for="nom">Nom</label>
+            </div>
+            <div *ngIf="nom.invalid && (nom.dirty || personnelForm.submitted)" class="text-danger mt-1">
+              Le nom est obligatoire.
+            </div>
+          </div>
+
+          <!-- Prénom -->
+          <div class="col-md-6">
+            <div class="form-floating">
+              <input type="text" id="prenom" class="form-control" [(ngModel)]="newPersonnel.prenom" name="prenom"
+                required #prenom="ngModel" placeholder="Prénom">
+              <label for="prenom">Prénom</label>
+            </div>
+            <div *ngIf="prenom.invalid && (prenom.dirty || personnelForm.submitted)" class="text-danger mt-1">
+              Le prénom est obligatoire.
+            </div>
+          </div>
+
+          <!-- Email -->
+          <div class="col-md-6">
+            <div class="form-floating">
+              <input type="email" id="email" class="form-control" [(ngModel)]="newPersonnel.email" name="email" required
+                email #email="ngModel" placeholder="Email">
+              <label for="email">Email</label>
+            </div>
+            <div *ngIf="email.invalid && (email.dirty || personnelForm.submitted)" class="text-danger mt-1">
+              <div *ngIf="email.errors?.['required']">L'email est obligatoire.</div>
+              <div *ngIf="email.errors?.['email']">L'email n'est pas valide.</div>
+            </div>
+          </div>
+
+          <!-- Mot de passe -->
+          <div class="col-md-6">
+            <div class="form-floating position-relative">
+              <input [type]="showPassword ? 'text' : 'password'" id="motDePasse" class="form-control"
+                [(ngModel)]="newPersonnel.motDePasse" name="motDePasse" required #motDePasse="ngModel"
+                placeholder="Mot de passe">
+              <label for="motDePasse">Mot de passe</label>
+              <i class="fas" [ngClass]="showPassword ? 'fa-eye-slash' : 'fa-eye'" (click)="togglePassword()"
+                style="position: absolute; top: 50%; right: 20px; transform: translateY(-50%); cursor: pointer; color: #6a11cb;"></i>
+            </div>
+            <div *ngIf="motDePasse.invalid && (motDePasse.dirty || personnelForm.submitted)" class="text-danger mt-1">
+              Le mot de passe est obligatoire.
+            </div>
+          </div>
+
+          <!-- Role à l'événement -->
+          <div class="col-md-6">
+            <div class="form-floating">
+              <input type="text" id="roleEvent" class="form-control" [(ngModel)]="newPersonnel.roleEvent"
+                name="roleEvent" required #roleEvent="ngModel" placeholder="Rôle">
+              <label for="roleEvent">Rôle à l'événement</label>
+            </div>
+            <div *ngIf="roleEvent.invalid && (roleEvent.dirty || personnelForm.submitted)" class="text-danger mt-1">
+              Le rôle est obligatoire.
+            </div>
+          </div>
+        </div>
+
+        <div class="d-flex justify-content-center gap-3 mt-4">
+          <button type="submit" class="btn btn-success px-4" [disabled]="personnelForm.invalid">Ajouter</button>
+          <button type="button" class="btn btn-secondary px-4" (click)="closeAddPersonnelForm()">Annuler</button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+
+  <!-- Modal de modification avec style innovant -->
+  <div *ngIf="isEditModalOpen" class="modal-overlay d-flex align-items-center justify-content-center"
+    (click)="closeEditPersonnelForm()">
+    <div class="modal-content p-4 rounded-4 shadow-lg bg-white" (click)="$event.stopPropagation()"
+      style="width: 650px; animation: fadeIn 0.5s;">
+      <h4 class="text-center mb-4 text-primary">Modifier Personnel</h4>
+
+      <form (ngSubmit)="submitEditForm()" class="needs-validation" novalidate enctype="multipart/form-data">
+        <!-- Photo de Profil -->
+        <div class="mb-4 text-center">
+          <label for="fileInputEdit" class="form-label text-primary">Photo de Profil</label>
+          <input type="file" id="fileInputEdit" class="form-control" (change)="onFileSelected($event)"
+            accept="image/*" />
+          <div class="mt-2">
+
+            <img *ngIf="imagePreview" [src]="imagePreview" alt="Preview" class="img-thumbnail"
+              style="width: 100px; height: 100px;">
+          </div>
+        </div>
+
+        <!-- Champ caché pour role -->
+        <input type="hidden" [(ngModel)]="selectedPersonnel.role" name="role" [value]="'personnel'">
+
+        <!-- Champs de saisie -->
+        <div class="row mb-3">
+          <div class="col-md-6">
+            <label for="nom" class="form-label text-secondary">Nom</label>
+            <input type="text" class="form-control" id="nom" [(ngModel)]="selectedPersonnel.nom" name="nom" required>
+          </div>
+          <div class="col-md-6">
+            <label for="prenom" class="form-label text-secondary">Prénom</label>
+            <input type="text" class="form-control" id="prenom" [(ngModel)]="selectedPersonnel.prenom" name="prenom"
+              required>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <div class="col-md-6">
+            <label for="email" class="form-label text-secondary">Email</label>
+            <input type="email" class="form-control" id="email" [(ngModel)]="selectedPersonnel.email" name="email"
+              required>
+          </div>
+          <div class="col-md-6">
+            <label for="motDePasse" class="form-label text-secondary">Mot de Passe</label>
+            <input type="password" class="form-control" id="motDePasse" [(ngModel)]="selectedPersonnel.motDePasse"
+              name="motDePasse" placeholder="Entrez un nouveau mot de passe">
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <div class="col-md-6">
+            <label for="roleEvent" class="form-label text-secondary">Rôle à l'événement</label>
+            <input type="text" class="form-control" id="roleEvent" [(ngModel)]="selectedPersonnel.roleEvent"
+              name="roleEvent" required>
+          </div>
+        </div>
+        <!-- Buttons -->
+        <div class="d-flex justify-content-center gap-3 mt-4">
+          <button type="submit" class="btn btn-success px-4">Enregistrer</button>
+          <button type="button" class="btn btn-secondary px-4" (click)="closeEditPersonnelForm()">Annuler</button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+
+
+
+

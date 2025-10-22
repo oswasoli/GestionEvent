@@ -1,0 +1,76 @@
+<div class="container py-5">
+  <h2 class="text-center mb-5 text-primary fw-bold">Inscriptions des Participants</h2>
+
+  <div class="row g-4">
+    <div class="col-md-6 col-lg-4" *ngFor="let participant of participants">
+      <div class="card h-100 shadow-lg border-0 rounded-4 animate__animated animate__fadeIn">
+        <div class="card-body p-4">
+          <div class="d-flex align-items-center mb-3">
+            <div class="avatar bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px;">
+              {{ participant.prenom[0] | uppercase }}
+            </div>
+            <div>
+              <h5 class="mb-0">{{ participant.prenom }} {{ participant.nom }}</h5>
+              <small class="text-muted">{{ participant.email }}</small>
+            </div>
+          </div>
+
+          <ul class="list-unstyled mb-3">
+            <li><i class="bi bi-telephone-fill me-2 text-secondary"></i>{{ participant.telephone }}</li>
+            <li><i class="bi bi-person-badge me-2 text-secondary"></i>{{ participant.role }}</li>
+            <li>
+              <i class="bi bi-calendar-event me-2 text-secondary"></i>
+              <strong>Événements inscrits :</strong>
+              <ul class="mb-0 ms-4 mt-2">
+                <li *ngFor="let titre of participant.evenementsInscrits">{{ titre }}</li>
+              </ul>
+            </li>
+            <li *ngIf="participant.statut">
+              <i class="bi bi-check-circle me-2 text-success"></i>
+              <strong>Statut :</strong> 
+              <span class="text-success">{{ participant.statut }}</span>
+            </li>
+          </ul>
+
+          <div class="text-end">
+            <button class="btn btn-outline-primary btn-sm me-2" (click)="viewDetails(participant)">
+              <i class="bi bi-eye"></i> Détails
+            </button>
+            <button class="btn btn-outline-success btn-sm me-2" (click)="acceptParticipant(participant)">
+              <i class="bi bi-check-circle"></i> Accepter
+            </button>
+            <button class="btn btn-outline-danger btn-sm" (click)="rejectParticipant(participant)">
+              <i class="bi bi-x-circle"></i> Refuser
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de détails -->
+  <div class="modal fade show" tabindex="-1" style="display: block;" *ngIf="isModalOpen">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4 shadow">
+        <div class="modal-header bg-primary text-white">
+          <h5 class="modal-title">Détails du Participant</h5>
+          <button type="button" class="btn-close btn-close-white" (click)="closeModal()"></button>
+        </div>
+        <div class="modal-body">
+          <p><strong>Nom :</strong> {{ selected.nom }} {{ selected.prenom }}</p>
+          <p><strong>Email :</strong> {{ selected.email }}</p>
+          <p><strong>Téléphone :</strong> {{ selected.telephone }}</p>
+          <p><strong>Rôle :</strong> {{ selected.role }}</p>
+          <p><strong>Événements inscrits :</strong></p>
+          <ul>
+            <li *ngFor="let evt of selected.evenementsInscrits">{{ evt }}</li>
+          </ul>
+          <p *ngIf="selected.statut"><strong>Statut :</strong> {{ selected.statut }}</p>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" (click)="closeModal()">Fermer</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,35 @@
+<div class="container mt-5">
+  <h2 class="text-center mb-4">Gestion des événements</h2>
+  
+  <div class="text-end my-4">
+    <button class="btn btn-success btn-lg shadow rounded-pill px-4"
+            (click)="onAddEvent()">
+      <i class="bi bi-plus-circle me-2"></i> Ajouter un événement
+    </button>
+  </div>
+  
+  <!-- Barre de recherche -->
+  <div class="row mb-4">
+    <div class="col-md-6 offset-md-3">
+      <input type="text" [(ngModel)]="searchTerm" class="form-control" placeholder="Rechercher un événement par titre ou lieu...">
+    </div>
+  </div>
+
+  <!-- Grille des événements -->
+  <div class="row">
+    <div *ngFor="let evenement of filteredEvenements()" class="col-md-4 mb-4">
+      <app-event-card 
+        [evenement]="evenement"
+        (supprimer)="supprimerEvenement($event)"
+        (modifier)="editEvent($event)"
+        (details)="VoirDetails($event)"
+        (affecter)="affecterPersonnel($event)">
+      </app-event-card>
+    </div>
+    
+  </div>
+  <!-- Aucun événement trouvé -->
+  <div *ngIf="filteredEvenements().length === 0" class="text-center text-muted mt-5">
+    Aucun événement trouvé.
+  </div>
+</div>

@@ -1,0 +1,131 @@
+<div class="container-fluid px-4 py-5 bg-white" style="min-height: 100vh;">
+  <div class="row mb-5">
+    <div class="col-12 text-center">
+      <h6 class="display-5 fw-bold text-gradient-primary">Gestion des Catégories d'Événements</h6>
+      <p class="lead text-muted">Organisez vos événements avec des catégories bien définies</p>
+    </div>
+  </div>
+
+  <!-- Formulaire d'ajout de catégorie -->
+  <div class="row mb-5 justify-content-center">
+    <div class="col-lg-6 col-md-8">
+      <div class="card border-0 shadow-lg rounded-3 overflow-hidden">
+        <div class="card-header bg-primary text-white py-3">
+          <h4 class="card-title text-center mb-0"><i class="bi bi-plus-circle me-2"></i>Nouvelle Catégorie</h4>
+        </div>
+        <div class="card-body p-4 bg-white">
+          <form (ngSubmit)="addCategorie()" class="needs-validation" novalidate>
+            <div class="form-group mb-4">
+              <label for="categoryName" class="form-label fw-bold text-primary">Nom de la catégorie</label>
+              <div class="input-group">
+                <span class="input-group-text bg-light"><i class="bi bi-tag-fill text-primary"></i></span>
+                <input type="text" id="categoryName" class="form-control form-control-lg" 
+                       [(ngModel)]="newCategory.nom" name="nom" required
+                       placeholder="Ex: Conférence, Concert...">
+              </div>
+            </div>
+            <div class="form-group text-center">
+              <button type="submit" class="btn btn-primary btn-lg rounded-pill px-4 shadow-sm">
+                <i class="bi bi-plus-lg me-2"></i>Ajouter la catégorie
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div *ngIf="errorMessage" class="alert alert-danger alert-dismissible fade show mt-3 rounded-pill text-center shadow-sm">
+        <i class="bi bi-exclamation-triangle-fill me-2"></i>{{ errorMessage }}
+        <button type="button" class="btn-close" (click)="errorMessage = ''"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Liste des catégories -->
+  <div class="container px-0">
+    <div class="row g-4">
+      <div class="col-12">
+        <h3 class="h4 mb-4 text-muted fw-bold"><i class="bi bi-collection me-2"></i>Vos catégories</h3>
+      </div>
+      
+      <div class="col-xl-3 col-lg-4 col-md-6" *ngFor="let category of categories">
+        <div class="card border-0 shadow-sm h-100 hover-scale" style="transition: all 0.3s ease; border-radius: 16px; background-color: #ffffff;">
+          <div class="card-body d-flex flex-column">
+            <div class="mb-3">
+              
+              <p class="text-muted small mb-1">Nom de la catégorie :</p>
+              
+              <!-- Si on édite, afficher un champ texte -->
+              <div *ngIf="editedCategory?.id === category.id; else displayNom">
+                <input type="text" [(ngModel)]="editedCategory.nom" 
+                       class="form-control form-control-sm mb-2 border-primary" 
+                       style="border-radius: 8px;" />
+              </div>
+              <!-- Sinon afficher le nom -->
+              <ng-template #displayNom>
+                <h5 class="card-title text-dark">{{ category.nom }}</h5>
+              </ng-template>
+            </div>
+            
+            <div class="mt-auto pt-3">
+              <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center">
+                <!-- Modifier -->
+                <button class="btn btn-sm btn-outline-warning rounded-pill" 
+                        *ngIf="editedCategory?.id !== category.id" 
+                        (click)="editCategorie(category)">
+                  <i class="bi bi-pencil-square me-1"></i> Modifier
+                </button>
+
+                <!-- Enregistrer -->
+                <button class="btn btn-sm btn-success rounded-pill" 
+                        *ngIf="editedCategory?.id === category.id" 
+                        (click)="saveCategorie()">
+                  <i class="bi bi-check-lg me-1"></i> Enregistrer
+                </button>
+
+                <!-- Annuler -->
+                <button class="btn btn-sm btn-outline-secondary rounded-pill" 
+                        *ngIf="editedCategory?.id === category.id" 
+                        (click)="cancelEdit()">
+                  <i class="bi bi-x-lg me-1"></i> Annuler
+                </button>
+
+                <!-- Supprimer -->
+                <button class="btn btn-sm btn-outline-danger rounded-pill ms-auto" 
+                        (click)="deleteCategorie(category.id)"
+                        ngbTooltip="Supprimer cette catégorie">
+                  <i class="bi bi-trash"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .text-gradient-primary {
+    background: linear-gradient(45deg, #3a7bd5, #00d2ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  
+  .bg-primary-soft {
+    background-color: rgba(58, 123, 213, 0.1) !important;
+  }
+  
+  .hover-scale:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1) !important;
+  }
+  
+  .rounded-3 {
+    border-radius: 16px !important;
+  }
+  
+  body {
+    background-color: #ffffff !important;
+  }
+</style>
